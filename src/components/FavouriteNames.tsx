@@ -1,9 +1,23 @@
 "use client";
 
+<<<<<<< HEAD
 import { useState } from "react";
 import { Heart, Trash2, Download, User, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+=======
+/**
+ * FavouriteNames - Displays the user's saved favourite names.
+ * Data is persisted using localStorage via the useFavourites hook.
+ */
+
+import { Heart, Trash2, Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+} from "@/components/ui/card";
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
 import NameCard from "@/components/NameCard";
 import type { BabyName } from "@/utils/nameFilter";
 
@@ -13,13 +27,17 @@ interface FavouriteNamesProps {
   onClearAll: () => void;
 }
 
+<<<<<<< HEAD
 type FavFilter = "all" | "male" | "female";
 
+=======
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
 export default function FavouriteNames({
   favourites,
   onToggleFavourite,
   onClearAll,
 }: FavouriteNamesProps) {
+<<<<<<< HEAD
   const [filter, setFilter] = useState<FavFilter>("all");
 
   const handleExport = () => {
@@ -47,6 +65,13 @@ export default function FavouriteNames({
         (f) => (text += `${f.name} - ${f.meaning} (${f.origin})\n`)
       );
     }
+=======
+  // Export favourites as text
+  const handleExport = () => {
+    const text = favourites
+      .map((f) => `${f.name} - ${f.meaning} (${f.origin}, ${f.gender})`)
+      .join("\n");
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
 
     const blob = new Blob([text], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
@@ -73,6 +98,7 @@ export default function FavouriteNames({
     );
   }
 
+<<<<<<< HEAD
   const filtered =
     filter === "all"
       ? favourites
@@ -90,6 +116,12 @@ export default function FavouriteNames({
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+=======
+  return (
+    <div className="space-y-4">
+      {/* Header with actions */}
+      <div className="flex items-center justify-between">
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
         <div>
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
             <Heart className="h-5 w-5 text-red-500" fill="currentColor" />
@@ -121,6 +153,7 @@ export default function FavouriteNames({
         </div>
       </div>
 
+<<<<<<< HEAD
       {/* Gender quick filter */}
       <div className="flex gap-2">
         <button
@@ -160,6 +193,11 @@ export default function FavouriteNames({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {filtered.map((name) => (
+=======
+      {/* Favourite name cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {favourites.map((name) => (
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
           <NameCard
             key={name.name}
             name={name}

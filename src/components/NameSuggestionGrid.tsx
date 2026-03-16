@@ -1,7 +1,17 @@
 "use client";
 
+<<<<<<< HEAD
 import { useState, useEffect } from "react";
 import { Filter, Baby, User, Users } from "lucide-react";
+=======
+/**
+ * NameSuggestionGrid - Displays filtered baby name suggestions in a card grid.
+ * Allows filtering by syllables, gender, and origin.
+ */
+
+import { useState, useEffect } from "react";
+import { Filter, Baby } from "lucide-react";
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -11,7 +21,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+<<<<<<< HEAD
 import { Button } from "@/components/ui/button";
+=======
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
 import { filterNamesAction } from "@/lib/actions";
 import NameCard from "@/components/NameCard";
 import type { BabyName } from "@/utils/nameFilter";
@@ -22,13 +35,17 @@ interface NameSuggestionGridProps {
   onToggleFavourite: (name: BabyName) => void;
 }
 
+<<<<<<< HEAD
 type GenderTab = "all" | "male" | "female" | "unisex";
 
+=======
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
 export default function NameSuggestionGrid({
   syllables,
   isFavourite,
   onToggleFavourite,
 }: NameSuggestionGridProps) {
+<<<<<<< HEAD
   const [allNames, setAllNames] = useState<BabyName[]>([]);
   const [activeTab, setActiveTab] = useState<GenderTab>("all");
   const [origin, setOrigin] = useState("all");
@@ -36,22 +53,42 @@ export default function NameSuggestionGrid({
   const [isLoading, setIsLoading] = useState(false);
   const [showCount, setShowCount] = useState(12);
 
+=======
+  const [names, setNames] = useState<BabyName[]>([]);
+  const [gender, setGender] = useState("all");
+  const [origin, setOrigin] = useState("all");
+  const [selectedSyllables, setSelectedSyllables] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Initialize selected syllables from nakshatra result
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
   useEffect(() => {
     if (syllables.length > 0) {
       setSelectedSyllables(syllables);
     }
   }, [syllables]);
 
+<<<<<<< HEAD
+=======
+  // Filter names whenever filters change
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
   useEffect(() => {
     const fetchNames = async () => {
       setIsLoading(true);
       try {
         const filtered = await filterNamesAction(
           selectedSyllables,
+<<<<<<< HEAD
           "all",
           origin
         );
         setAllNames(filtered);
+=======
+          gender,
+          origin
+        );
+        setNames(filtered);
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
       } catch (error) {
         console.error("Error filtering names:", error);
       }
@@ -59,12 +96,18 @@ export default function NameSuggestionGrid({
     };
 
     fetchNames();
+<<<<<<< HEAD
   }, [selectedSyllables, origin]);
 
   useEffect(() => {
     setShowCount(12);
   }, [activeTab, selectedSyllables, origin]);
 
+=======
+  }, [selectedSyllables, gender, origin]);
+
+  // Toggle a syllable selection
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
   const toggleSyllable = (syllable: string) => {
     setSelectedSyllables((prev) =>
       prev.includes(syllable)
@@ -73,6 +116,7 @@ export default function NameSuggestionGrid({
     );
   };
 
+<<<<<<< HEAD
   const filteredNames =
     activeTab === "all"
       ? allNames
@@ -116,6 +160,8 @@ export default function NameSuggestionGrid({
     },
   ];
 
+=======
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
   return (
     <div className="space-y-6">
       {/* Filter Controls */}
@@ -157,6 +203,7 @@ export default function NameSuggestionGrid({
             </div>
           )}
 
+<<<<<<< HEAD
           {/* Origin filter */}
           <div className="max-w-xs">
             <Label className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2 block">
@@ -174,10 +221,49 @@ export default function NameSuggestionGrid({
                 <SelectItem value="Telugu">Telugu</SelectItem>
               </SelectContent>
             </Select>
+=======
+          {/* Gender and Origin filters */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <Label className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2 block">
+                Gender
+              </Label>
+              <Select value={gender} onValueChange={setGender}>
+                <SelectTrigger className="border-gray-200 dark:border-gray-700">
+                  <SelectValue placeholder="All Genders" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Genders</SelectItem>
+                  <SelectItem value="male">Boy</SelectItem>
+                  <SelectItem value="female">Girl</SelectItem>
+                  <SelectItem value="unisex">Unisex</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <Label className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2 block">
+                Origin
+              </Label>
+              <Select value={origin} onValueChange={setOrigin}>
+                <SelectTrigger className="border-gray-200 dark:border-gray-700">
+                  <SelectValue placeholder="All Origins" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Origins</SelectItem>
+                  <SelectItem value="Sanskrit">Sanskrit</SelectItem>
+                  <SelectItem value="Hindi">Hindi</SelectItem>
+                  <SelectItem value="Tamil">Tamil</SelectItem>
+                  <SelectItem value="Arabic">Arabic</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
           </div>
         </div>
       </div>
 
+<<<<<<< HEAD
       {/* Gender Tabs */}
       <div className="flex flex-wrap gap-3">
         {genderTabs.map((tab) => (
@@ -203,6 +289,8 @@ export default function NameSuggestionGrid({
         ))}
       </div>
 
+=======
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
       {/* Results count */}
       <div className="flex items-center justify-between">
         <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -210,6 +298,7 @@ export default function NameSuggestionGrid({
             "Loading..."
           ) : (
             <>
+<<<<<<< HEAD
               Showing{" "}
               <span className="font-semibold text-gray-700 dark:text-gray-200">
                 {Math.min(showCount, filteredNames.length)}
@@ -223,6 +312,12 @@ export default function NameSuggestionGrid({
                 : activeTab === "female"
                 ? "girl"
                 : ""}{" "}
+=======
+              Found{" "}
+              <span className="font-semibold text-gray-700 dark:text-gray-200">
+                {names.length}
+              </span>{" "}
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
               names
             </>
           )}
@@ -230,6 +325,7 @@ export default function NameSuggestionGrid({
       </div>
 
       {/* Name cards grid */}
+<<<<<<< HEAD
       {visibleNames.length > 0 ? (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -255,6 +351,19 @@ export default function NameSuggestionGrid({
             </div>
           )}
         </>
+=======
+      {names.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {names.map((name) => (
+            <NameCard
+              key={name.name}
+              name={name}
+              isFavourite={isFavourite(name.name)}
+              onToggleFavourite={onToggleFavourite}
+            />
+          ))}
+        </div>
+>>>>>>> 76b92c2139872de96d309becabd868a6cc8bd2e7
       ) : (
         !isLoading && (
           <div className="text-center py-12">
